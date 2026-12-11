@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CAROUSEL</title>
+
+    <style>
+        body{background-color: #666;}
+        .carousel {
+            position: relative;
+            width: 600px;
+            height: 300px;
+            overflow: hidden;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.4s ease;
+        }
+
+        .slide {
+            width: 600px;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #bbb;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #fff;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <div class="carousel">
+        <div class="slides">
+            <img src="https://picsum.photos/id/1015/600/300" class="slide">
+            <img src="https://picsum.photos/id/1025/600/300" class="slide">
+            <img src="https://picsum.photos/id/1035/600/300" class="slide">
+        </div>
+
+        <button class="prev">◀</button>
+        <button class="next">▶</button>
+
+        <div class="dots">
+            <span data-id="0" class="dot active"></span>
+            <span data-id="1" class="dot"></span>
+            <span data-id="2" class="dot"></span>
+        </div>
+
+    </div>
+
+
+</body>
+
+<script>
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+
+    let index = 0;
+
+    function showSlide(i) {
+        index = (i + slides.length) % slides.length;
+        document.querySelector(".slides").style.transform =
+            `translateX(${-index * 600}px)`;
+
+        dots.forEach(d => d.classList.remove("active"));
+        dots[index].classList.add("active");
+
+    }
+
+    document.querySelector(".next").onclick = () => showSlide(index + 1);
+    document.querySelector(".prev").onclick = () => showSlide(index - 1);
+    setInterval(() => showSlide(index + 1), 3000);
+
+    dots.forEach(dot => {
+        dot.onclick = () => showSlide(Number(dot.dataset.id));
+    });
+
+</script>
+
+</html>
