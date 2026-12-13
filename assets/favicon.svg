@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Icône carrousel">
+    <rect width="64" height="64" rx="12" fill="#4ea8ff"/>
+    <circle cx="23" cy="23" r="6" fill="#ffffff"/>
+    <path d="M8 52 L24 34 L34 44 L46 28 L56 52 Z" fill="#ffffff"/>
+</svg>

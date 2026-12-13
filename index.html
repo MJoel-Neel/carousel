@@ -1,125 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> CAROUSEL</title>
 
-    <style>
-        body{background-color: #666;}
-        .carousel {
-            position: relative;
-            width: 600px;
-            height: 300px;
-            overflow: hidden;
-            margin: auto;
-            border-radius: 10px;
-        }
+    <title>Carrousel d'images — démo responsive et accessible</title>
+    <meta name="description" content="Carrousel d'images moderne, responsive et accessible : navigation au clavier, pause, balayage tactile et respect des préférences de mouvement.">
+    <meta name="theme-color" content="#1a1a1a">
 
-        .slides {
-            display: flex;
-            transition: transform 0.4s ease;
-        }
+    <!-- Open Graph / réseaux sociaux -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Carrousel d'images">
+    <meta property="og:description" content="Carrousel d'images moderne, responsive et accessible.">
+    <meta property="og:image" content="https://picsum.photos/id/1015/1200/630">
+    <meta name="twitter:card" content="summary_large_image">
 
-        .slide {
-            width: 600px;
-            height: 300px;
-            object-fit: cover;
-        }
-
-        button {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            border: none;
-            padding: 10px;
-            cursor: pointer;
-            font-size: 20px;
-        }
-
-        .prev {
-            left: 10px;
-        }
-
-        .next {
-            right: 10px;
-        }
-
-        .dots {
-            position: absolute;
-            bottom: 10px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .dot {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            background: #bbb;
-            border-radius: 50%;
-            margin: 0 5px;
-            cursor: pointer;
-        }
-
-        .dot.active {
-            background: #fff;
-        }
-    </style>
-
-
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+    <main>
+        <h1>Carrousel d'images</h1>
 
-    <div class="carousel">
-        <div class="slides">
-            <img src="https://picsum.photos/id/1015/600/300" class="slide">
-            <img src="https://picsum.photos/id/1025/600/300" class="slide">
-            <img src="https://picsum.photos/id/1035/600/300" class="slide">
-        </div>
+        <section
+            class="carousel"
+            aria-roledescription="carrousel"
+            aria-label="Galerie d'images"
+            tabindex="0"
+        >
+            <div class="slides" id="slides"></div>
 
-        <button class="prev">◀</button>
-        <button class="next">▶</button>
+            <button class="prev" type="button" aria-label="Image précédente">&#9664;</button>
+            <button class="next" type="button" aria-label="Image suivante">&#9654;</button>
+            <button class="toggle" type="button" aria-label="Mettre en pause le diaporama">&#10074;&#10074;</button>
 
-        <div class="dots">
-            <span data-id="0" class="dot active"></span>
-            <span data-id="1" class="dot"></span>
-            <span data-id="2" class="dot"></span>
-        </div>
+            <div class="dots" role="tablist" aria-label="Choisir une image"></div>
 
-    </div>
+            <div class="sr-only" aria-live="polite" id="status"></div>
+        </section>
 
+        <p class="hint">
+            Astuce : utilisez les flèches ← → du clavier, ou balayez sur mobile.
+        </p>
+    </main>
 
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
 </body>
-
-<script>
-    const slides = document.querySelectorAll(".slide");
-    const dots = document.querySelectorAll(".dot");
-
-    let index = 0;
-
-    function showSlide(i) {
-        index = (i + slides.length) % slides.length;
-        document.querySelector(".slides").style.transform =
-            `translateX(${-index * 600}px)`;
-
-        dots.forEach(d => d.classList.remove("active"));
-        dots[index].classList.add("active");
-
-    }
-
-    document.querySelector(".next").onclick = () => showSlide(index + 1);
-    document.querySelector(".prev").onclick = () => showSlide(index - 1);
-    setInterval(() => showSlide(index + 1), 3000);
-
-    dots.forEach(dot => {
-        dot.onclick = () => showSlide(Number(dot.dataset.id));
-    });
-
-</script>
-
 </html>
